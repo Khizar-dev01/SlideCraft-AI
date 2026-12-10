@@ -1,0 +1,1 @@
+"""SlideCraft AI source package."""

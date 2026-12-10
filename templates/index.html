@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlideCraft AI — From Ideas to Presentations in Seconds</title>
+  <meta name="description" content="SlideCraft AI turns any topic into a structured, editable PowerPoint presentation using real AI content generation and python-pptx." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C3AED'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M20 42 L34 16 L30 32 L44 32 L28 50 L33 36 L20 36 Z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- ambient background glow -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <!-- ============ A. HEADER ============ -->
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><path d="M20 42 L34 16 L30 32 L44 32 L28 50 L33 36 L20 36 Z" fill="#fff"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>SlideCraft <span class="grad-text">AI</span></strong>
+        <small>{{ tagline }}</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#generate">Generator</a>
+      <a href="#workspace">Editor</a>
+      <a href="#about">About</a>
+    </nav>
+    <div id="provider-badge" class="provider-badge" title="AI provider status">
+      <span class="dot"></span><span id="provider-label">Checking AI…</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ B. HERO ============ -->
+    <section class="hero">
+      <span class="hero-eyebrow">AI-powered presentation generator</span>
+      <h1>Turn Your Ideas Into <span class="grad-text">Presentations</span>.</h1>
+      <p class="hero-sub">
+        SlideCraft AI uses genuine LLM content generation to research-style structure any topic,
+        then builds a real, fully editable <strong>.pptx</strong> file with python-pptx —
+        preview it, edit every slide, and download in seconds.
+      </p>
+      <ul class="hero-chips" aria-label="Key features">
+        <li>Structured outlines</li>
+        <li>Editable slides</li>
+        <li>5 presentation themes</li>
+        <li>Speaker notes</li>
+        <li>Real PPTX export</li>
+      </ul>
+    </section>
+
+    <!-- ============ C. GENERATION FORM ============ -->
+    <section id="generate" class="panel">
+      <div class="panel-head">
+        <h2>Create a presentation</h2>
+        <p>Describe your topic — the AI writes the outline, you stay in control.</p>
+      </div>
+
+      <form id="generate-form" autocomplete="off">
+        <div class="field span-2">
+          <label for="topic">Presentation topic <span class="req">*</span></label>
+          <input id="topic" name="topic" type="text" maxlength="300"
+                 placeholder="e.g. Artificial Intelligence in Healthcare" required />
+        </div>
+        <div class="field span-2">
+          <label for="description">Description <span class="optional">optional</span></label>
+          <textarea id="description" name="description" rows="2" maxlength="500"
+            placeholder="Extra context, focus or angle — e.g. focus on diagnosis and patient care, for a university seminar"></textarea>
+        </div>
+
+        <div class="field span-2">
+          <label for="slide-count">Number of slides: <output id="slide-count-out">10</output></label>
+          <div class="slider-row">
+            <input id="slide-count" type="range" min="5" max="20" step="1" value="10" />
+            <div class="slider-ends"><span>5</span><span>20</span></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="language">Language</label>
+          <select id="language">
+            <option>English</option><option>Urdu</option><option>Arabic</option>
+            <option>Chinese</option><option>Japanese</option><option>Spanish</option>
+            <option>French</option><option>German</option><option>Portuguese</option>
+            <option>Turkish</option><option>Russian</option><option>Hindi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="audience">Audience</label>
+          <select id="audience">
+            <option>Students</option><option>Professionals</option><option>Executives</option>
+            <option>Educators</option><option>Technical Team</option><option selected>General Audience</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tone">Tone</label>
+          <select id="tone">
+            <option selected>Professional</option><option>Educational</option>
+            <option>Creative</option><option>Persuasive</option>
+            <option>Formal</option><option>Casual</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="author">Author name <span class="optional">optional</span></label>
+          <input id="author" type="text" maxlength="100" placeholder="Shown on the title slide" />
+        </div>
+
+        <div class="field span-2">
+          <label>Theme</label>
+          <div id="theme-picker" class="theme-picker" role="radiogroup" aria-label="Presentation theme"></div>
+        </div>
+
+        <div class="form-actions span-2">
+          <button id="generate-btn" type="submit" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>
+            Generate presentation
+          </button>
+          <span class="hint">Typical generation takes 10–30 seconds with a real AI provider.</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ D. GENERATION STATUS ============ -->
+    <section id="status" class="panel status-panel" hidden>
+      <div class="status-inner">
+        <div class="spinner" aria-hidden="true"><div></div><div></div><div></div></div>
+        <div>
+          <p id="status-message" class="status-message">Analyzing your topic…</p>
+          <p class="status-sub">Status messages reflect the real request — no fake progress bars.</p>
+        </div>
+      </div>
+      <div id="status-error" class="status-error" hidden></div>
+      <div id="status-warn" class="status-warn" hidden></div>
+    </section>
+
+    <!-- ============ E + F. WORKSPACE: OUTLINE EDITOR & PREVIEW ============ -->
+    <section id="workspace" class="workspace" hidden>
+      <div class="workspace-toolbar">
+        <div class="deck-meta">
+          <h2 id="deck-title">Presentation</h2>
+          <div class="deck-chips">
+            <span class="chip"><b id="deck-slides">0</b> slides</span>
+            <span class="chip" id="deck-theme">Theme</span>
+            <span class="chip" id="deck-audience">Audience</span>
+            <span class="chip" id="deck-language">Language</span>
+          </div>
+        </div>
+        <div class="workspace-actions">
+          <button id="validate-btn" class="btn btn-ghost">Validate outline</button>
+          <button id="download-btn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download .pptx
+          </button>
+          <button id="new-btn" class="btn btn-ghost">New presentation</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- E. Outline editor -->
+        <div id="editor" class="editor" aria-label="Outline editor"></div>
+
+        <!-- F. Preview -->
+        <div class="preview-side">
+          <div class="preview-card">
+            <div id="slide-preview" class="slide-preview" aria-label="Slide preview"></div>
+            <div class="preview-nav">
+              <button id="prev-slide" class="btn btn-ghost btn-sm" aria-label="Previous slide">‹ Prev</button>
+              <span id="preview-counter">1 / 1</span>
+              <button id="next-slide" class="btn btn-ghost btn-sm" aria-label="Next slide">Next ›</button>
+            </div>
+            <div id="thumbs" class="thumbs" aria-label="Slide thumbnails"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ G. EXPORT SUMMARY ============ -->
+    <section id="export" class="panel export-panel" hidden>
+      <div class="export-inner">
+        <div class="export-info">
+          <h3>Ready to export</h3>
+          <ul class="export-facts">
+            <li><span>Title</span><b id="export-title">—</b></li>
+            <li><span>Slides</span><b id="export-slides">—</b></li>
+            <li><span>Theme</span><b id="export-theme">—</b></li>
+            <li><span>Format</span><b>PowerPoint (.pptx) · 16:9 · fully editable</b></li>
+          </ul>
+        </div>
+        <button id="export-btn" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PowerPoint
+        </button>
+      </div>
+      <p id="export-success" class="export-success" hidden>Your presentation downloaded successfully. Open it in Microsoft PowerPoint, Google Slides or LibreOffice — every element stays editable.</p>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <h2>How SlideCraft AI works</h2>
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-num">01</span>
+          <h3>Describe your topic</h3>
+          <p>You enter a topic, audience, tone, language, slide count and theme.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">02</span>
+          <h3>AI writes the content</h3>
+          <p>An LLM provider (Gemini or any OpenAI-compatible API) generates titles, sections, bullet points and speaker notes as validated JSON — no template stuffing.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">03</span>
+          <h3>Outline &amp; preview</h3>
+          <p>Preview the structured deck, then edit, reorder, add, delete or regenerate any slide.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-num">04</span>
+          <h3>Real PowerPoint export</h3>
+          <p>python-pptx builds a genuine .pptx with editable text boxes, shapes and notes — no PowerPoint installation required on the server.</p>
+        </article>
+      </div>
+      <p class="about-tech">
+        Built with <b>Python · Flask · LLM integration · NLP · python-pptx · Pillow · HTML · CSS · JavaScript</b>
+        — <a href="https://python-pptx.readthedocs.io/" target="_blank" rel="noopener">python-pptx documentation ↗</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>SlideCraft AI — internship assignment · Pynexia Technology</span>
+    <span>From Ideas to Presentations in Seconds.</span>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
